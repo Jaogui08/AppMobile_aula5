@@ -3,6 +3,8 @@ import { Image, Text, TextInput, View, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import styles from './css/style';
 import FormField from './components/FormField';
+import Button from './components/Button';
+import { Link } from 'expo-router';
 
 export default function Login() {
   return (
@@ -14,14 +16,13 @@ export default function Login() {
           <FormField placeholder={'Insira sua senha'} label={'Senha'} secure={true}></FormField>
 
           <View style={styles.links}>
-            <Text style={styles.linksTexto}>cadastrar</Text>
-            <Text style={styles.linksTexto}>esqueci a senha</Text>
+            <Link href={"/cadastro"} style={styles.linksTexto}>cadastrar</Link>
+            <Link href={"/esqueceuSenha"} style={styles.linksTexto}>esqueci a senha</Link>
           </View>
         </View>
 
-        <View>
-          <Text style={styles.botao}>ENTRAR</Text>
-        </View>
+        <Button children={undefined} texto={'Entrar'}/>
+
         <StatusBar style="auto"></StatusBar>
     </View>
   );
